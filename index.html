@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commit Helper | Conventional Commits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Ferramenta para criar commits">
+        <header class="topbar">
+          <div class="window-dots" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="repo-path">~/portfolio/commit-helper</div>
+          <div class="branch-pill">
+            <span class="branch-dot"></span>
+            main
+          </div>
+        </header>
+
+        <section class="hero">
+          <div>
+            <p class="kicker">Conventional Commits</p>
+            <h1>Commit Helper</h1>
+            <p class="intro">
+              Monte mensagens de commit claras, padronizadas e prontas para colar no Git.
+            </p>
+          </div>
+
+          <div class="git-scene" aria-hidden="true">
+            <div class="commit-line">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="git-character">
+              <div class="head"></div>
+              <div class="body"></div>
+              <div class="arm left"></div>
+              <div class="arm right"></div>
+              <div class="leg left"></div>
+              <div class="leg right"></div>
+            </div>
+            <div class="floating-command">git commit -m</div>
+          </div>
+        </section>
+
+        <section class="tool-grid">
+          <form class="commit-form" id="commitForm">
+            <fieldset>
+              <legend>Tipo</legend>
+              <div class="type-grid" id="typeGrid">
+                <label class="type-card selected">
+                  <input type="radio" name="type" value="feat" checked />
+                  <span>feat</span>
+                  <small>nova funcionalidade</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="fix" />
+                  <span>fix</span>
+                  <small>corre&ccedil;&atilde;o de bug</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="docs" />
+                  <span>docs</span>
+                  <small>documenta&ccedil;&atilde;o</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="style" />
+                  <span>style</span>
+                  <small>formata&ccedil;&atilde;o</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="refactor" />
+                  <span>refactor</span>
+                  <small>reestrutura&ccedil;&atilde;o</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="test" />
+                  <span>test</span>
+                  <small>testes</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="chore" />
+                  <span>chore</span>
+                  <small>manuten&ccedil;&atilde;o</small>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="type" value="perf" />
+                  <span>perf</span>
+                  <small>performance</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field-row">
+              <label>
+                <span>Escopo</span>
+                <input id="scope" type="text" placeholder="ex: login, api, ui" maxlength="28" />
+              </label>
+              <label>
+                <span>Issue</span>
+                <input id="issue" type="text" placeholder="ex: #42" maxlength="18" />
+              </label>
+            </div>
+
+            <label>
+              <span>Descri&ccedil;&atilde;o curta</span>
+              <input id="description" type="text" placeholder="ex: adiciona valida&ccedil;&atilde;o no formul&aacute;rio" maxlength="72" />
+            </label>
+
+            <label>
+              <span>Corpo do commit</span>
+              <textarea id="body" placeholder="Explique o que mudou e por qu&ecirc;, se precisar."></textarea>
+            </label>
+
+            <div class="options-row">
+              <label class="checkbox-line">
+                <input id="breaking" type="checkbox" />
+                <span>Breaking change</span>
+              </label>
+              <button class="ghost-button" type="button" id="clearButton">Limpar</button>
+            </div>
+          </form>
+
+          <aside class="preview-panel" aria-label="Pr&eacute;via do commit">
+            <div class="terminal-title">
+              <span>preview.commit</span>
+              <span class="status-light">validando</span>
+            </div>
+
+            <pre id="commitPreview" class="commit-preview"></pre>
+
+            <div class="quality-box">
+              <div>
+                <span class="meter-label">Cabe&ccedil;alho</span>
+                <strong id="charCount">0/72</strong>
+              </div>
+              <div class="meter">
+                <span id="meterFill"></span>
+              </div>
+              <p id="hint">Comece escolhendo um tipo e descrevendo a mudan&ccedil;a.</p>
+            </div>
+
+            <button class="copy-button" type="button" id="copyButton">
+              <span class="copy-icon" aria-hidden="true"></span>
+              Copiar commit
+            </button>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
